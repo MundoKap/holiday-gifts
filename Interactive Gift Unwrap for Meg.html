@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dear Meg, Merry Christmas! — Lots of Love, Yazdi, Allyson, Oscar &amp; Charlie</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base & Typography */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-serif-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Festive Crimson Radial Vignette Background */
+        .bg-festive {
+            background: radial-gradient(circle at 50% 42%, #3d0c18 0%, #2a0811 55%, #1a050b 100%);
+        }
+
+        /* Floating Golden Bokeh Particles */
+        @keyframes bokehFloat {
+            0%, 100% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0.35; }
+            50% { transform: translateY(-22px) translateX(10px) scale(1.15); opacity: 0.7; }
+        }
+        .bokeh-orb {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(253, 224, 71, 0.55) 0%, rgba(245, 158, 11, 0.15) 60%, transparent 100%);
+            pointer-events: none;
+            animation: bokehFloat 6s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 3.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.08); }
+        }
+        .animate-pulse-glow {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        /* 3D Gift Box Stage & Perspective */
+        .gift-stage {
+            perspective: 1100px;
+        }
+
+        .gift-wrapper {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+
+        @media (min-width: 640px) {
+            .gift-wrapper {
+                width: 270px;
+                height: 270px;
+            }
+        }
+
+        /* Excited Shake */
+        @keyframes excitedShake {
+            0% { transform: rotate(0deg) scale(1); }
+            15% { transform: rotate(-7deg) scale(1.05); }
+            30% { transform: rotate(7deg) scale(1.06); }
+            45% { transform: rotate(-5deg) scale(1.04); }
+            60% { transform: rotate(5deg) scale(1.04); }
+            75% { transform: rotate(-2deg) scale(1.02); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+        .shake-box {
+            animation: excitedShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        /* Subtle Micro-Bounce on Hover/Tap */
+        .gift-wrapper:active {
+            transform: scale(0.96);
+        }
+
+        /* Box Base Styling with 3D Shading & Luxury Pattern */
+        .box-base {
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            right: 15px;
+            height: 175px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 55%, #881337 100%);
+            box-shadow: 
+                0 25px 50px -10px rgba(0, 0, 0, 0.65),
+                inset 0 2px 6px rgba(255, 255, 255, 0.35),
+                inset 0 -10px 20px rgba(76, 5, 25, 0.55);
+            overflow: visible;
+            transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 10;
+        }
+
+        @media (min-width: 640px) {
+            .box-base {
+                height: 195px;
+            }
+        }
+
+        /* Polka-dot / Subtle Foil Texture on Wrapping Paper */
+        .wrapping-pattern {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background-image: radial-gradient(rgba(253, 224, 71, 0.25) 2px, transparent 2px);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        /* Vertical Gold Satin Ribbon on Box Base */
+        .ribbon-vertical {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 38px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #d97706 0%, #fbbf24 25%, #fef08a 50%, #fbbf24 75%, #b45309 100%);
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+            transition: transform 0.6s ease, opacity 0.5s ease;
+        }
+
+        /* Wrapping Paper Tear Overlays */
+        .tear-flap-left, .tear-flap-right {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+            z-index: 12;
+            pointer-events: none;
+            opacity: 0;
+        }
+        .tear-flap-left {
+            left: 0;
+            border-radius: 14px 0 0 14px;
+            clip-path: polygon(0 0, 100% 0, 82% 28%, 100% 55%, 80% 82%, 100% 100%, 0 100%);
+            transform-origin: left center;
+        }
+        .tear-flap-right {
+            right: 0;
+            border-radius: 0 14px 14px 0;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 20% 82%, 0 55%, 18% 28%);
+            transform-origin: right center;
+        }
+
+        /* Box Lid */
+        .box-lid {
+            position: absolute;
+            top: 38px;
+            left: 5px;
+            right: 5px;
+            height: 52px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f43f5e 0%, #e11d48 50%, #be123c 100%);
+            box-shadow: 
+                0 10px 22px rgba(0, 0, 0, 0.35),
+                inset 0 2px 5px rgba(255, 255, 255, 0.45);
+            z-index: 20;
+            transform-origin: center bottom;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+        }
+
+        @media (min-width: 640px) {
+            .box-lid {
+                top: 42px;
+                height: 58px;
+            }
+        }
+
+        .lid-ribbon {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 42px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #d97706 0%, #fbbf24 25%, #fef08a 50%, #fbbf24 75%, #b45309 100%);
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 3D Satin Bow */
+        .bow-container {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 130px;
+            height: 64px;
+            z-index: 30;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+            pointer-events: none;
+        }
+
+        /* Inner Golden Light Beam */
+        .inner-glow {
+            position: absolute;
+            top: 48px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.3);
+            width: 210px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(254, 240, 138, 0.98) 0%, rgba(251, 191, 36, 0.65) 45%, rgba(251, 191, 36, 0) 75%);
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 15;
+            pointer-events: none;
+            transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: blur(6px);
+        }
+
+        /* State Transitions */
+        /* State 1: Bow unties and flies off */
+        .state-1 .bow-container {
+            transform: translate(-50%, -140px) rotate(32deg) scale(0.6);
+            opacity: 0;
+        }
+        .state-1 .ribbon-vertical,
+        .state-1 .lid-ribbon {
+            transform: translateX(-50%) scaleX(0.92);
+        }
+
+        /* State 2: Lid pops slightly open, paper peels, golden light peeks */
+        .state-2 .bow-container {
+            transform: translate(-50%, -140px) rotate(32deg) scale(0.6);
+            opacity: 0;
+        }
+        .state-2 .box-lid {
+            transform: translateY(-28px) rotate(-11deg);
+        }
+        .state-2 .inner-glow {
+            opacity: 0.95;
+            transform: translateX(-50%) translateY(-18px) scale(1.05);
+        }
+        .state-2 .tear-flap-left {
+            opacity: 1;
+            transform: rotateY(-38deg) skewY(6deg);
+        }
+        .state-2 .tear-flap-right {
+            opacity: 1;
+            transform: rotateY(38deg) skewY(-6deg);
+        }
+        .state-2 .ribbon-vertical {
+            opacity: 0.35;
+            transform: translateX(-50%) translateY(15px) scaleY(0.85);
+        }
+
+        /* State 3: Box walls burst open dramatically */
+        .state-3 .bow-container {
+            opacity: 0;
+        }
+        .state-3 .box-lid {
+            transform: translate(75px, -160px) rotate(42deg) scale(0.7);
+            opacity: 0;
+        }
+        .state-3 .box-base {
+            transform: scaleX(1.35) scaleY(0.45) translateY(55px);
+            opacity: 0.18;
+            filter: blur(2px);
+        }
+        .state-3 .tear-flap-left {
+            opacity: 0.8;
+            transform: rotateY(-78deg) translateX(-35px);
+        }
+        .state-3 .tear-flap-right {
+            opacity: 0.8;
+            transform: rotateY(78deg) translateX(35px);
+        }
+        .state-3 .inner-glow {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-30px) scale(1.85);
+        }
+
+        /* Reveal Card Animation */
+        .reveal-card {
+            opacity: 0;
+            transform: scale(0.75) translateY(30px);
+            pointer-events: none;
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-card.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Sparkle Star Float */
+        @keyframes twinkle {
+            0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.35; }
+            50% { transform: scale(1.2) rotate(25deg); opacity: 1; }
+        }
+        .sparkle-item {
+            animation: twinkle 2.4s ease-in-out infinite;
+        }
+
+        /* Tap Ripple Ring */
+        @keyframes rippleOut {
+            0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.85; }
+            100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+        }
+        .tap-ripple {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid rgba(251, 191, 36, 0.85);
+            pointer-events: none;
+            animation: rippleOut 0.65s ease-out forwards;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="bg-festive min-h-screen flex flex-col items-center justify-between p-4 sm:p-6 relative selection:bg-amber-200 selection:text-rose-950">
+
+    <!-- Ambient Golden Bokeh Orbs -->
+    <div class="bokeh-orb w-32 h-32 top-12 left-8" style="animation-delay: 0s;"></div>
+    <div class="bokeh-orb w-24 h-24 top-1/3 right-10" style="animation-delay: 1.5s;"></div>
+    <div class="bokeh-orb w-40 h-40 bottom-16 left-12" style="animation-delay: 2.8s;"></div>
+    <div class="bokeh-orb w-28 h-28 bottom-24 right-16" style="animation-delay: 4.1s;"></div>
+
+    <!-- Confetti Canvas Overlay -->
+    <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+    <!-- Top Header / Sound Control -->
+    <header class="w-full max-w-lg flex items-center justify-between z-30 pt-1 gap-2">
+        <div class="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-sm border border-amber-200/25">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span class="text-xs font-semibold tracking-wide uppercase text-amber-200">Special Delivery</span>
+        </div>
+
+        <button id="mute-btn" type="button" aria-label="Toggle Sound" class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 active:scale-95 backdrop-blur-md px-3.5 py-2 rounded-full shadow-sm border border-amber-200/30 text-amber-100 text-xs font-medium transition cursor-pointer">
+            <!-- Sound On Icon -->
+            <svg id="icon-sound-on" class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+            </svg>
+            <!-- Sound Off Icon (Hidden initially) -->
+            <svg id="icon-sound-off" class="w-4 h-4 text-rose-300/70 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"></path>
+            </svg>
+            <span id="mute-label">Sound On</span>
+        </button>
+    </header>
+
+    <!-- Main Interactive Stage -->
+    <main class="flex-1 w-full max-w-lg flex flex-col items-center justify-center relative z-20 my-2">
+
+        <!-- STAGE A: Wrapped Gift Box Experience -->
+        <section id="gift-section" class="w-full flex flex-col items-center justify-center transition-all duration-500">
+            
+            <!-- Festive Personal Greeting Banner -->
+            <div class="text-center mb-3 px-4 space-y-0.5">
+                <p class="font-serif-display italic text-xl sm:text-2xl font-bold text-amber-300 tracking-wide leading-snug drop-shadow">
+                    Dear Meg,<br>
+                    Merry Christmas! 🎄
+                </p>
+                <p class="text-xs sm:text-sm font-medium text-rose-100/90 tracking-wide pt-0.5">
+                    Lots of Love, Yazdi, Allyson, Oscar &amp; Charlie
+                </p>
+            </div>
+
+            <!-- Prompt & Playful Teaser -->
+            <div class="text-center mb-6 sm:mb-8 px-4">
+                <h1 id="stage-title" class="font-serif-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-2 drop-shadow-sm">
+                    You Have a Gift!
+                </h1>
+                <p id="stage-subtitle" class="text-sm sm:text-base text-amber-100/85 font-medium transition-all duration-300">
+                    Tap the gift to unwrap!
+                </p>
+            </div>
+
+            <!-- 3D Gift Container with Ambient Sparkles -->
+            <div class="relative flex items-center justify-center py-6 px-8">
+                <!-- Soft Radial Backdrop Glow -->
+                <div class="absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-amber-400/25 blur-2xl animate-pulse-glow pointer-events-none"></div>
+
+                <!-- Decorative Floating SVG Sparkles -->
+                <svg class="sparkle-item w-6 h-6 text-amber-300 absolute -top-2 left-4 pointer-events-none" style="animation-delay: 0s;" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+                </svg>
+                <svg class="sparkle-item w-5 h-5 text-rose-300 absolute top-8 -right-2 pointer-events-none" style="animation-delay: 0.7s;" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+                </svg>
+                <svg class="sparkle-item w-7 h-7 text-amber-400 absolute bottom-6 -left-3 pointer-events-none" style="animation-delay: 1.3s;" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+                </svg>
+                <svg class="sparkle-item w-4 h-4 text-amber-200 absolute bottom-12 right-2 pointer-events-none" style="animation-delay: 1.9s;" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+                </svg>
+
+                <!-- Interactive 3D Gift Box -->
+                <div class="gift-stage animate-float" id="gift-float-container">
+                    <div id="gift-box" role="button" tabindex="0" aria-label="Wrapped gift box. Tap to unwrap." class="gift-wrapper">
+                        
+                        <!-- Inner Golden Glow -->
+                        <div class="inner-glow"></div>
+
+                        <!-- 3D Satin Ribbon Bow (SVG) -->
+                        <div class="bow-container">
+                            <svg viewBox="0 0 160 80" class="w-full h-full drop-shadow-md overflow-visible">
+                                <defs>
+                                    <linearGradient id="goldBowLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#fef08a"/>
+                                        <stop offset="45%" stop-color="#f59e0b"/>
+                                        <stop offset="100%" stop-color="#b45309"/>
+                                    </linearGradient>
+                                    <linearGradient id="goldBowRight" x1="100%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#fef08a"/>
+                                        <stop offset="45%" stop-color="#f59e0b"/>
+                                        <stop offset="100%" stop-color="#b45309"/>
+                                    </linearGradient>
+                                    <radialGradient id="knotGrad" cx="40%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#fef9c3"/>
+                                        <stop offset="55%" stop-color="#fbbf24"/>
+                                        <stop offset="100%" stop-color="#b45309"/>
+                                    </radialGradient>
+                                </defs>
+                                <!-- Ribbon Tails -->
+                                <path d="M72 48 L42 76 L54 78 L78 54 Z" fill="#d97706"/>
+                                <path d="M88 48 L118 76 L106 78 L82 54 Z" fill="#d97706"/>
+                                <!-- Left Loop -->
+                                <path d="M76 44 C45 10, 10 22, 22 48 C30 64, 62 56, 76 48 Z" fill="url(#goldBowLeft)" stroke="#b45309" stroke-width="1.2"/>
+                                <!-- Right Loop -->
+                                <path d="M84 44 C115 10, 150 22, 138 48 C130 64, 98 56, 84 48 Z" fill="url(#goldBowRight)" stroke="#b45309" stroke-width="1.2"/>
+                                <!-- Inner Loop Folds -->
+                                <path d="M74 45 C52 26, 34 32, 40 46 C44 53, 64 50, 74 47 Z" fill="#92400e" opacity="0.35"/>
+                                <path d="M86 45 C108 26, 126 32, 120 46 C116 53, 96 50, 86 47 Z" fill="#92400e" opacity="0.35"/>
+                                <!-- Center Knot -->
+                                <rect x="68" y="34" width="24" height="22" rx="7" fill="url(#knotGrad)" stroke="#b45309" stroke-width="1.2"/>
+                            </svg>
+                        </div>
+
+                        <!-- Gift Box Lid -->
+                        <div class="box-lid">
+                            <div class="wrapping-pattern"></div>
+                            <div class="lid-ribbon"></div>
+                        </div>
+
+                        <!-- Gift Box Base -->
+                        <div class="box-base">
+                            <div class="wrapping-pattern"></div>
+                            <div class="ribbon-vertical"></div>
+                            
+                            <!-- Torn Wrapping Paper Flaps -->
+                            <div class="tear-flap-left">
+                                <div class="wrapping-pattern"></div>
+                            </div>
+                            <div class="tear-flap-right">
+                                <div class="wrapping-pattern"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Action Pill -->
+            <button id="tap-cta-btn" type="button" class="mt-4 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 active:scale-95 text-rose-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/25 flex items-center gap-2 transition cursor-pointer">
+                <span id="tap-cta-text">Tap to Unwrap</span>
+            </button>
+        </section>
+
+        <!-- STAGE B: Final Gift Reveal Card -->
+        <section id="reveal-section" class="reveal-card hidden w-full max-w-md mx-auto">
+            <div class="bg-white/95 backdrop-blur-xl rounded-3xl p-5 sm:p-7 shadow-2xl shadow-black/40 border-2 border-amber-300/80 text-center relative overflow-hidden">
+                
+                <!-- Decorative Top Corner Ribbons -->
+                <div class="absolute -top-10 -right-10 w-28 h-28 bg-gradient-to-br from-amber-300/35 to-rose-300/35 rounded-full blur-xl pointer-events-none"></div>
+                <div class="absolute -bottom-10 -left-10 w-28 h-28 bg-gradient-to-tr from-rose-300/35 to-amber-300/35 rounded-full blur-xl pointer-events-none"></div>
+
+                <!-- Celebratory Badge -->
+                <div class="inline-flex flex-col items-center px-4 py-2 rounded-2xl bg-amber-100/90 text-amber-950 mb-3 border border-amber-300 shadow-sm">
+                    <span class="text-xs sm:text-sm font-bold tracking-wide leading-snug">
+                        ✨ Dear Meg, Merry Christmas! ✨
+                    </span>
+                    <span class="text-[11px] sm:text-xs font-medium text-amber-800 mt-0.5">
+                        Lots of Love, Yazdi, Allyson, Oscar &amp; Charlie
+                    </span>
+                </div>
+
+                <!-- Celebratory Heading -->
+                <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-rose-950 mb-1.5">
+                    Surprise!
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 mb-5">
+                    Hope you love your new gift!
+                </p>
+
+                <!-- Framed Gift Image Container -->
+                <div class="relative bg-gradient-to-b from-slate-50 to-white rounded-2xl p-4 sm:p-5 border-2 border-amber-200/90 shadow-inner mb-6 group">
+                    <!-- Clean White Studio Backdrop Container -->
+                    <div class="aspect-square max-h-64 sm:max-h-72 mx-auto flex items-center justify-center overflow-hidden rounded-xl bg-white relative shadow-sm border border-slate-100">
+                        
+                        <!-- Embedded Studio Illustration of Pastel POLISHEY Gel Nail Polish Gift Kit -->
+                        <svg id="embedded-gift-svg" viewBox="0 0 600 600" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pastel POLISHEY gel nail polish gift kit with manicured hand in pastel shades and five pastel nail swatches">
+                            <defs>
+                                <!-- Soft Backdrop & Box Gradients -->
+                                <linearGradient id="bgStudio" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f3e8ec"/>
+                                    <stop offset="55%" stop-color="#e5d5dc"/>
+                                    <stop offset="100%" stop-color="#d8c3cc"/>
+                                </linearGradient>
+                                <linearGradient id="pinkBoxLid" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f5c6d6"/>
+                                    <stop offset="60%" stop-color="#e8adc2"/>
+                                    <stop offset="100%" stop-color="#d995ae"/>
+                                </linearGradient>
+                                <linearGradient id="boxTray" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="70%" stop-color="#f4f4f6"/>
+                                    <stop offset="100%" stop-color="#e4e4e9"/>
+                                </linearGradient>
+
+                                <!-- Sleek Black Polish Pen Gradient -->
+                                <linearGradient id="blackPenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#09090b"/>
+                                    <stop offset="32%" stop-color="#3f3f46"/>
+                                    <stop offset="55%" stop-color="#18181b"/>
+                                    <stop offset="100%" stop-color="#09090b"/>
+                                </linearGradient>
+
+                                <!-- Top Coat Bottle Glass Gradient -->
+                                <linearGradient id="topCoatGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                                    <stop offset="45%" stop-color="#fce7f3" stop-opacity="0.8"/>
+                                    <stop offset="80%" stop-color="#e0e7ff" stop-opacity="0.75"/>
+                                    <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.9"/>
+                                </linearGradient>
+
+                                <!-- Warm Skin & Sweater Gradients -->
+                                <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f5cfa9"/>
+                                    <stop offset="55%" stop-color="#e8b88a"/>
+                                    <stop offset="100%" stop-color="#d49c6a"/>
+                                </linearGradient>
+                                <linearGradient id="sweaterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#9c6b3b"/>
+                                    <stop offset="50%" stop-color="#7c5027"/>
+                                    <stop offset="100%" stop-color="#5c3818"/>
+                                </linearGradient>
+
+                                <!-- Glossy Nail Polish Shades -->
+                                <linearGradient id="nailMint" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#a7f3d0"/>
+                                    <stop offset="55%" stop-color="#6ee7b7"/>
+                                    <stop offset="100%" stop-color="#34d399"/>
+                                </linearGradient>
+                                <linearGradient id="nailPink" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fbcfe8"/>
+                                    <stop offset="55%" stop-color="#f9a8d4"/>
+                                    <stop offset="100%" stop-color="#f472b6"/>
+                                </linearGradient>
+                                <linearGradient id="nailMauve" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#cbb4c1"/>
+                                    <stop offset="55%" stop-color="#a88b9c"/>
+                                    <stop offset="100%" stop-color="#876a7b"/>
+                                </linearGradient>
+                                <linearGradient id="nailPeriwinkle" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#93c5fd"/>
+                                    <stop offset="50%" stop-color="#6366f1"/>
+                                    <stop offset="100%" stop-color="#4f46e5"/>
+                                </linearGradient>
+                                <linearGradient id="nailLavender" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ddd6fe"/>
+                                    <stop offset="55%" stop-color="#a78bfa"/>
+                                    <stop offset="100%" stop-color="#7c3aed"/>
+                                </linearGradient>
+
+                                <!-- Bottom Swatch Gradients -->
+                                <linearGradient id="swatchPeriwinkle" x1="20%" y1="0%" x2="80%" y2="100%">
+                                    <stop offset="0%" stop-color="#818cf8"/>
+                                    <stop offset="65%" stop-color="#6366f1"/>
+                                    <stop offset="100%" stop-color="#4f46e5"/>
+                                </linearGradient>
+                                <linearGradient id="swatchMint" x1="20%" y1="0%" x2="80%" y2="100%">
+                                    <stop offset="0%" stop-color="#dcfce7"/>
+                                    <stop offset="60%" stop-color="#bbf7d0"/>
+                                    <stop offset="100%" stop-color="#86efac"/>
+                                </linearGradient>
+                                <linearGradient id="swatchPink" x1="20%" y1="0%" x2="80%" y2="100%">
+                                    <stop offset="0%" stop-color="#fce7f3"/>
+                                    <stop offset="60%" stop-color="#f9a8d4"/>
+                                    <stop offset="100%" stop-color="#f472b6"/>
+                                </linearGradient>
+                                <linearGradient id="swatchLavender" x1="20%" y1="0%" x2="80%" y2="100%">
+                                    <stop offset="0%" stop-color="#ede9fe"/>
+                                    <stop offset="60%" stop-color="#c4b5fd"/>
+                                    <stop offset="100%" stop-color="#a78bfa"/>
+                                </linearGradient>
+                                <linearGradient id="swatchMauve" x1="20%" y1="0%" x2="80%" y2="100%">
+                                    <stop offset="0%" stop-color="#d6becb"/>
+                                    <stop offset="60%" stop-color="#b091a2"/>
+                                    <stop offset="100%" stop-color="#8c6d7e"/>
+                                </linearGradient>
+
+                                <!-- Nail Gloss Reflection -->
+                                <linearGradient id="glossShine" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+                                    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.25"/>
+                                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                                </linearGradient>
+
+                                <filter id="softDrop" x="-15%" y="-15%" width="130%" height="130%">
+                                    <feDropShadow dx="2" dy="6" stdDeviation="6" flood-color="#1e1b4b" flood-opacity="0.18"/>
+                                </filter>
+                            </defs>
+
+                            <!-- Upper Photo Area Background -->
+                            <rect width="600" height="472" fill="url(#bgStudio)"/>
+
+                            <!-- ================= PINK GIFT BOX & POLISHEY KIT ================= -->
+                            <g filter="url(#softDrop)">
+                                <!-- Open Pink Box Lid (Upper Left) -->
+                                <polygon points="-10,-10 340,-10 60,185 -10,130" fill="url(#pinkBoxLid)"/>
+                                <line x1="60" y1="185" x2="340" y2="-10" stroke="#c07a94" stroke-width="3"/>
+
+                                <!-- White Inner Box Tray (Angled Diagonal) -->
+                                <polygon points="62,184 342,-10 620,165 620,385 450,475 62,210" fill="url(#boxTray)" stroke="#e2d4da" stroke-width="2"/>
+                                <!-- Pink Outer Box Rim -->
+                                <polygon points="48,194 62,184 450,468 620,378 620,396 450,486" fill="url(#pinkBoxLid)"/>
+
+                                <!-- Subtle Brand Stamp Inside Box -->
+                                <text x="172" y="148" transform="rotate(-35 172,148)" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="3" fill="#9ca3af">POLISHEY</text>
+
+                                <!-- Sleek Black Gel Polish Pens / Wands Inside Tray -->
+                                <g transform="translate(332, 42) rotate(36)">
+                                    <!-- Pen 1 (Topmost) -->
+                                    <g transform="translate(0, 0)">
+                                        <rect x="0" y="0" width="235" height="24" rx="12" fill="url(#blackPenGrad)"/>
+                                        <rect x="42" y="0" width="3" height="24" fill="#71717a"/>
+                                        <text x="115" y="16" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" fill="#e4e4e7">POLISHEY</text>
+                                    </g>
+                                    <!-- Pen 2 -->
+                                    <g transform="translate(-18, 36)">
+                                        <rect x="0" y="0" width="235" height="24" rx="12" fill="url(#blackPenGrad)"/>
+                                        <rect x="42" y="0" width="3" height="24" fill="#71717a"/>
+                                        <text x="115" y="16" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" fill="#e4e4e7">POLISHEY</text>
+                                    </g>
+                                    <!-- Pen 3 -->
+                                    <g transform="translate(-36, 72)">
+                                        <rect x="0" y="0" width="235" height="24" rx="12" fill="url(#blackPenGrad)"/>
+                                        <rect x="42" y="0" width="3" height="24" fill="#71717a"/>
+                                        <text x="115" y="16" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" fill="#e4e4e7">POLISHEY</text>
+                                    </g>
+                                    <!-- Pen 4 -->
+                                    <g transform="translate(-54, 108)">
+                                        <rect x="0" y="0" width="235" height="24" rx="12" fill="url(#blackPenGrad)"/>
+                                        <rect x="42" y="0" width="3" height="24" fill="#71717a"/>
+                                        <text x="115" y="16" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" fill="#e4e4e7">POLISHEY</text>
+                                    </g>
+                                    <!-- Pen 5 -->
+                                    <g transform="translate(-72, 144)">
+                                        <rect x="0" y="0" width="235" height="24" rx="12" fill="url(#blackPenGrad)"/>
+                                        <rect x="42" y="0" width="3" height="24" fill="#71717a"/>
+                                        <text x="115" y="16" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" fill="#e4e4e7">POLISHEY</text>
+                                    </g>
+                                </g>
+
+                                <!-- Top Coat Clear Glass Bottle (Upper Right of Tray) -->
+                                <g transform="translate(555, 62) rotate(36)">
+                                    <!-- White Bottle Cap -->
+                                    <rect x="18" y="-34" width="24" height="36" rx="4" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.2"/>
+                                    <!-- Glass Bottle Body -->
+                                    <rect x="4" y="2" width="52" height="72" rx="10" fill="url(#topCoatGlass)" stroke="#cbd5e1" stroke-width="1.5"/>
+                                    <rect x="10" y="8" width="10" height="58" rx="4" fill="#ffffff" opacity="0.65"/>
+                                    <text x="30" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.5" font-weight="700" letter-spacing="1" fill="#64748b">POLISHEY</text>
+                                    <text x="30" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="800" fill="#475569">TOP COAT</text>
+                                </g>
+                            </g>
+
+                            <!-- ================= HAND WITH PASTEL ALMOND MANICURE ================= -->
+                            <g filter="url(#softDrop)">
+                                <!-- Little Finger (Mint Green Nail) -->
+                                <path d="M22,225 L96,104 C105,92 123,98 118,116 L66,256 Z" fill="url(#skinGrad)"/>
+                                <!-- Mint Green Almond Nail -->
+                                <path d="M98,105 C112,74 134,56 144,60 C152,64 144,94 123,118 C114,126 95,116 98,105 Z" fill="url(#nailMint)"/>
+                                <ellipse cx="122" cy="84" rx="4" ry="16" transform="rotate(32 122,84)" fill="url(#glossShine)"/>
+
+                                <!-- Ring Finger (Baby Pink Nail) -->
+                                <path d="M56,262 L248,64 C260,52 280,62 272,82 L116,304 Z" fill="url(#skinGrad)"/>
+                                <!-- Baby Pink Almond Nail -->
+                                <path d="M250,66 C272,34 300,18 312,24 C322,30 308,64 280,88 C268,96 245,82 250,66 Z" fill="url(#nailPink)"/>
+                                <ellipse cx="282" cy="48" rx="5" ry="19" transform="rotate(36 282,48)" fill="url(#glossShine)"/>
+
+                                <!-- Middle Finger (Dusty Mauve Nail) -->
+                                <path d="M108,302 L346,56 C360,44 382,56 372,78 L172,348 Z" fill="url(#skinGrad)"/>
+                                <!-- Dusty Mauve Almond Nail -->
+                                <path d="M348,58 C372,24 402,8 416,15 C426,21 410,58 380,82 C368,90 342,74 348,58 Z" fill="url(#nailMauve)"/>
+                                <ellipse cx="384" cy="40" rx="5" ry="20" transform="rotate(38 384,40)" fill="url(#glossShine)"/>
+
+                                <!-- Index Finger (Periwinkle Blue Nail) -->
+                                <path d="M168,348 L388,142 C402,130 424,142 414,164 L232,392 Z" fill="url(#skinGrad)"/>
+                                <!-- Periwinkle Blue Almond Nail -->
+                                <path d="M390,144 C414,112 444,96 456,104 C466,110 450,146 420,168 C408,176 384,160 390,144 Z" fill="url(#nailPeriwinkle)"/>
+                                <ellipse cx="424" cy="126" rx="5" ry="19" transform="rotate(38 424,126)" fill="url(#glossShine)"/>
+
+                                <!-- Thumb (Soft Lavender Nail) -->
+                                <path d="M235,435 L395,388 C412,384 422,404 406,418 L272,475 Z" fill="url(#skinGrad)"/>
+                                <!-- Soft Lavender Almond Nail -->
+                                <path d="M394,390 C428,376 462,374 470,384 C476,392 448,414 412,420 C398,422 384,402 394,390 Z" fill="url(#nailLavender)"/>
+                                <ellipse cx="432" cy="392" rx="16" ry="4" transform="rotate(-12 432,392)" fill="url(#glossShine)"/>
+
+                                <!-- Back of Hand Base -->
+                                <path d="M0,240 L68,218 L252,386 L232,475 L0,475 Z" fill="url(#skinGrad)"/>
+
+                                <!-- Silver & Diamond Halo Ring on Ring Finger -->
+                                <g transform="translate(115, 250) rotate(-42)">
+                                    <ellipse cx="0" cy="0" rx="34" ry="14" fill="none" stroke="#e2e8f0" stroke-width="7"/>
+                                    <ellipse cx="0" cy="0" rx="34" ry="14" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+                                    <circle cx="0" cy="-12" r="11" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                                    <circle cx="0" cy="-12" r="6.5" fill="#e0f2fe" stroke="#cbd5e1" stroke-width="1"/>
+                                </g>
+
+                                <!-- Floral & Amber Pearl Statement Ring on Index Finger -->
+                                <g transform="translate(274, 366) rotate(-38)">
+                                    <ellipse cx="0" cy="0" rx="38" ry="15" fill="none" stroke="#cbd5e1" stroke-width="6"/>
+                                    <!-- Silver Leaves & Petals -->
+                                    <path d="M-24,-8 C-34,-22 -14,-30 -4,-14 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+                                    <path d="M-12,12 C-24,26 -4,32 4,14 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+                                    <circle cx="-10" cy="-4" r="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+                                    <!-- Warm Amber Pearls -->
+                                    <circle cx="8" cy="-22" r="8.5" fill="#fbbf24" stroke="#b45309" stroke-width="1"/>
+                                    <circle cx="6" cy="-24" r="2.5" fill="#fef3c7"/>
+                                    <circle cx="22" cy="-2" r="8.5" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+                                    <circle cx="20" cy="-4" r="2.5" fill="#fef3c7"/>
+                                    <circle cx="16" cy="14" r="8.5" fill="#fbbf24" stroke="#b45309" stroke-width="1"/>
+                                    <circle cx="14" cy="12" r="2.5" fill="#fef3c7"/>
+                                </g>
+
+                                <!-- Ribbed Brown Knit Sweater Cuff (Bottom Left) -->
+                                <g transform="translate(-30, 315) rotate(-42)">
+                                    <rect x="0" y="0" width="290" height="220" rx="18" fill="url(#sweaterGrad)"/>
+                                    <!-- Ribbed Knit Vertical Texture Lines -->
+                                    <g stroke="#45270e" stroke-width="3" opacity="0.55">
+                                        <line x1="20" y1="0" x2="20" y2="220"/>
+                                        <line x1="42" y1="0" x2="42" y2="220"/>
+                                        <line x1="64" y1="0" x2="64" y2="220"/>
+                                        <line x1="86" y1="0" x2="86" y2="220"/>
+                                        <line x1="108" y1="0" x2="108" y2="220"/>
+                                        <line x1="130" y1="0" x2="130" y2="220"/>
+                                        <line x1="152" y1="0" x2="152" y2="220"/>
+                                        <line x1="174" y1="0" x2="174" y2="220"/>
+                                        <line x1="196" y1="0" x2="196" y2="220"/>
+                                        <line x1="218" y1="0" x2="218" y2="220"/>
+                                        <line x1="240" y1="0" x2="240" y2="220"/>
+                                        <line x1="262" y1="0" x2="262" y2="220"/>
+                                    </g>
+                                </g>
+                            </g>
+
+                            <!-- ================= BOTTOM WHITE SHOWCASE BANNER ================= -->
+                            <g transform="translate(0, 472)">
+                                <rect width="600" height="128" fill="#ffffff"/>
+                                <line x1="0" y1="0" x2="600" y2="0" stroke="#f1f5f9" stroke-width="2"/>
+
+                                <!-- Brand Typography ("Pastel" + "POLISHEY") -->
+                                <text x="84" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="34" font-weight="800" fill="#09090b" letter-spacing="-0.5">Pastel</text>
+                                <text x="84" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#18181b" letter-spacing="3.5">POLISHEY</text>
+
+                                <!-- Five Glossy Pastel Nail Swatch Ovals -->
+                                <!-- Swatch 1: Periwinkle Blue -->
+                                <g transform="translate(212, 64)">
+                                    <path d="M-28,-12 C-28,-42 -16,-56 0,-56 C16,-56 28,-42 28,-12 C28,26 20,54 0,54 C-20,54 -28,26 -28,-12 Z" fill="url(#swatchPeriwinkle)"/>
+                                    <rect x="-17" y="-36" width="5" height="32" rx="2.5" fill="#ffffff" opacity="0.65"/>
+                                </g>
+
+                                <!-- Swatch 2: Pastel Mint Green -->
+                                <g transform="translate(294, 64)">
+                                    <path d="M-28,-12 C-28,-42 -16,-56 0,-56 C16,-56 28,-42 28,-12 C28,26 20,54 0,54 C-20,54 -28,26 -28,-12 Z" fill="url(#swatchMint)"/>
+                                    <rect x="-17" y="-36" width="5" height="32" rx="2.5" fill="#ffffff" opacity="0.75"/>
+                                </g>
+
+                                <!-- Swatch 3: Baby Pink -->
+                                <g transform="translate(376, 64)">
+                                    <path d="M-28,-12 C-28,-42 -16,-56 0,-56 C16,-56 28,-42 28,-12 C28,26 20,54 0,54 C-20,54 -28,26 -28,-12 Z" fill="url(#swatchPink)"/>
+                                    <rect x="-17" y="-36" width="5" height="32" rx="2.5" fill="#ffffff" opacity="0.7"/>
+                                </g>
+
+                                <!-- Swatch 4: Soft Lavender -->
+                                <g transform="translate(458, 64)">
+                                    <path d="M-28,-12 C-28,-42 -16,-56 0,-56 C16,-56 28,-42 28,-12 C28,26 20,54 0,54 C-20,54 -28,26 -28,-12 Z" fill="url(#swatchLavender)"/>
+                                    <rect x="-17" y="-36" width="5" height="32" rx="2.5" fill="#ffffff" opacity="0.68"/>
+                                </g>
+
+                                <!-- Swatch 5: Dusty Mauve -->
+                                <g transform="translate(540, 64)">
+                                    <path d="M-28,-12 C-28,-42 -16,-56 0,-56 C16,-56 28,-42 28,-12 C28,26 20,54 0,54 C-20,54 -28,26 -28,-12 Z" fill="url(#swatchMauve)"/>
+                                    <rect x="-17" y="-36" width="5" height="32" rx="2.5" fill="#ffffff" opacity="0.65"/>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                    <p id="gift-caption" class="mt-3 text-xs font-semibold text-slate-700 tracking-wide">
+                        Pastel POLISHEY Gel Nail Polish Kit
+                    </p>
+                </div>
+
+                <!-- Replay / Wrap Again Action -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button id="wrap-again-btn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-full bg-rose-700 hover:bg-rose-800 active:scale-95 text-white font-semibold text-sm shadow-md shadow-rose-900/20 flex items-center justify-center gap-2 transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>Wrap Again</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Subtle Footer -->
+    <footer class="w-full text-center py-2 z-20">
+        <p class="text-xs text-amber-200/50 font-medium">Sent with love • Tap to experience</p>
+    </footer>
+
+    <script>
+        /**
+         * Interactive Tap-to-Unwrap Gift Application (Meg Edition)
+         * Handles randomized 6-to-15-tap unwrapping state machine with mystery progression,
+         * Web Audio API synthesized chimes/pops, and HTML5 Canvas celebratory confetti.
+         */
+        (function () {
+            // --- State Variables ---
+            let tapCount = 0;
+            let targetTaps = getRandomTargetTaps();
+            let isMuted = false;
+            let isTransitioning = false;
+            let continuousConfettiInterval = null;
+            let bowDetached = false;
+            let paperTorn = false;
+
+            function getRandomTargetTaps() {
+                return Math.floor(Math.random() * 10) + 6; // Random integer from 6 to 15 inclusive
+            }
+
+            // --- DOM Elements ---
+            const giftSection = document.getElementById('gift-section');
+            const revealSection = document.getElementById('reveal-section');
+            const giftBox = document.getElementById('gift-box');
+            const boxLid = giftBox.querySelector('.box-lid');
+            const innerGlow = giftBox.querySelector('.inner-glow');
+            const giftFloatContainer = document.getElementById('gift-float-container');
+            const tapCtaBtn = document.getElementById('tap-cta-btn');
+            const tapCtaText = document.getElementById('tap-cta-text');
+            const stageTitle = document.getElementById('stage-title');
+            const stageSubtitle = document.getElementById('stage-subtitle');
+            const wrapAgainBtn = document.getElementById('wrap-again-btn');
+            const muteBtn = document.getElementById('mute-btn');
+            const iconSoundOn = document.getElementById('icon-sound-on');
+            const iconSoundOff = document.getElementById('icon-sound-off');
+            const muteLabel = document.getElementById('mute-label');
+
+            // --- Web Audio API Synthesizer (No External Sound Files Needed) ---
+            let audioCtx = null;
+
+            function initAudio() {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) {
+                        audioCtx = new AudioContextClass();
+                    }
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }
+
+            /**
+             * Plays a synthesized sound scaled to the current progress ratio (0.0 to 1.0)
+             */
+            function playProgressSound(ratio, isFinal) {
+                if (isMuted) return;
+                try {
+                    initAudio();
+                    if (!audioCtx) return;
+
+                    const now = audioCtx.currentTime;
+
+                    if (isFinal) {
+                        // Celebratory major arpeggio fanfare
+                        const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51]; // C5, E5, G5, C6, E6
+                        notes.forEach((freq, idx) => {
+                            playTone(freq, 'sine', now + idx * 0.075, 0.55 - idx * 0.04, 0.18);
+                        });
+                    } else if (ratio < 0.35) {
+                        // Early taps: playful wobble & rising pitch
+                        const baseFreq = 440 + ratio * 320;
+                        playTone(baseFreq, 'sine', now, 0.13, 0.15);
+                        playTone(baseFreq * 1.25, 'triangle', now + 0.05, 0.18, 0.12);
+                    } else if (ratio < 0.70) {
+                        // Mid taps: ribbon untie / paper tear crackle + sparkle
+                        playNoiseBurst(0.13, 0.08);
+                        const baseFreq = 580 + (ratio - 0.35) * 420;
+                        playTone(baseFreq, 'sine', now + 0.03, 0.18, 0.16);
+                        playTone(baseFreq * 1.25, 'sine', now + 0.10, 0.24, 0.15);
+                    } else {
+                        // Late taps: intense lid rattle & shimmering chord swell
+                        playNoiseBurst(0.16, 0.11);
+                        const baseFreq = 660 + (ratio - 0.70) * 500;
+                        playTone(baseFreq, 'triangle', now, 0.28, 0.15);
+                        playTone(baseFreq * 1.5, 'sine', now + 0.05, 0.32, 0.17);
+                    }
+                } catch (err) {
+                    // Gracefully ignore audio errors on restricted devices
+                }
+            }
+
+            function playTone(freq, type, startTime, duration, volume) {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(0.001, startTime);
+                gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration + 0.02);
+            }
+
+            function playNoiseBurst(duration, volume) {
+                const bufferSize = audioCtx.sampleRate * duration;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+
+                // Bandpass filter to sound like crisp wrapping paper
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1800;
+
+                const gain = audioCtx.createGain();
+                const now = audioCtx.currentTime;
+                gain.gain.setValueAtTime(volume, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                noise.start(now);
+            }
+
+            // --- Confetti & Sparkle Particle Engine (HTML5 Canvas) ---
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let animationFrameId = null;
+
+            const confettiColors = [
+                '#f43f5e', // Rose
+                '#fbbf24', // Amber Gold
+                '#34d399', // Emerald
+                '#60a5fa', // Sky Blue
+                '#a78bfa', // Violet
+                '#fb7185', // Pink
+                '#fde047'  // Bright Yellow
+            ];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            function spawnConfettiBurst(originX, originY, count = 45, spread = 12) {
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = (Math.random() * 0.7 + 0.3) * spread;
+                    particles.push({
+                        x: originX,
+                        y: originY,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 3.5,
+                        size: Math.random() * 7 + 4,
+                        color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                        rotation: Math.random() * 360,
+                        rotationSpeed: (Math.random() - 0.5) * 12,
+                        gravity: 0.22,
+                        drag: 0.97,
+                        opacity: 1,
+                        shape: Math.random() > 0.35 ? 'rect' : 'circle'
+                    });
+                }
+                startParticleLoop();
+            }
+
+            function spawnGentleRain(count = 4) {
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: -15,
+                        vx: (Math.random() - 0.5) * 1.8,
+                        vy: Math.random() * 2 + 1.5,
+                        size: Math.random() * 6 + 4,
+                        color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                        rotation: Math.random() * 360,
+                        rotationSpeed: (Math.random() - 0.5) * 6,
+                        gravity: 0.02,
+                        drag: 0.995,
+                        opacity: 0.9,
+                        shape: Math.random() > 0.4 ? 'rect' : 'circle'
+                    });
+                }
+                startParticleLoop();
+            }
+
+            function startParticleLoop() {
+                if (!animationFrameId) {
+                    updateParticles();
+                }
+            }
+
+            function updateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.vx *= p.drag;
+                    p.vy = p.vy * p.drag + p.gravity;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rotation += p.rotationSpeed;
+
+                    if (p.y > canvas.height + 20) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.globalAlpha = p.opacity;
+                    ctx.fillStyle = p.color;
+
+                    if (p.shape === 'rect') {
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+
+                if (particles.length > 0) {
+                    animationFrameId = requestAnimationFrame(updateParticles);
+                } else {
+                    animationFrameId = null;
+                }
+            }
+
+            // --- Visual Tap Ripple Effect ---
+            function createTapRipple(clientX, clientY) {
+                const ripple = document.createElement('div');
+                ripple.className = 'tap-ripple';
+                ripple.style.left = `${clientX}px`;
+                ripple.style.top = `${clientY}px`;
+                document.body.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 680);
+            }
+
+            // --- Playful Mystery Teasers ---
+            const earlyTeasers = [
+                { title: 'Ooh, It Moved!', sub: 'Keep tapping...', btn: 'Keep Tapping' },
+                { title: 'Something’s Inside!', sub: 'Give it another tap!', btn: 'Tap Again' },
+                { title: 'It’s Shaking!', sub: 'Keep going, it’s loosening up...', btn: 'Tap Harder!' }
+            ];
+
+            const midTeasers = [
+                { title: 'The Ribbon Came Loose!', sub: 'Keep tapping to tear the paper!', btn: 'Keep Tapping!' },
+                { title: 'Ripping the Paper!', sub: 'You’re getting warmer—keep going!', btn: 'Keep Going!' },
+                { title: 'A Golden Glow!', sub: 'Don’t stop now, keep tapping!', btn: 'Keep Tapping!' }
+            ];
+
+            const lateTeasers = [
+                { title: 'The Lid is Rattling!', sub: 'Almost there... keep going!', btn: 'Almost There!' },
+                { title: 'So Close!', sub: 'Don’t stop now—it’s about to burst!', btn: 'Keep Going!' },
+                { title: 'Just a Little More!', sub: 'Keep tapping to break it open!', btn: 'Tap, Tap, Tap!' }
+            ];
+
+            function pickMessage(list, stepIndex) {
+                return list[stepIndex % list.length];
+            }
+
+            // --- Randomized Multi-Tap Unwrap Handler ---
+            function handleGiftTap(event) {
+                if (isTransitioning || tapCount >= targetTaps) return;
+
+                // Create tactile visual ripple at tap/click point or box center
+                const rect = giftBox.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                const tapX = (event && event.clientX) ? event.clientX : centerX;
+                const tapY = (event && event.clientY) ? event.clientY : centerY;
+                createTapRipple(tapX, tapY);
+
+                tapCount++;
+                const ratio = tapCount / targetTaps;
+                const isFinalTap = tapCount >= targetTaps;
+
+                playProgressSound(ratio, isFinalTap);
+
+                // Retrigger excited shake animation with scaling intensity
+                giftBox.classList.remove('shake-box');
+                void giftBox.offsetWidth; // Force reflow
+                giftBox.classList.add('shake-box');
+
+                if (!isFinalTap) {
+                    if (ratio < 0.35) {
+                        // Early taps (0% to ~35%): Wobble & small sparkles
+                        const msg = pickMessage(earlyTeasers, tapCount);
+                        stageTitle.textContent = msg.title;
+                        stageSubtitle.textContent = msg.sub;
+                        tapCtaText.textContent = msg.btn;
+
+                        // Subtle ribbon loosen & small confetti pop
+                        spawnConfettiBurst(centerX, centerY - 40, 14 + Math.round(ratio * 25), 8);
+
+                    } else if (ratio < 0.70) {
+                        // Mid taps (~35% to ~70%): Satin gold bow flies off, paper tears, warm glow peeks
+                        if (!bowDetached) {
+                            giftBox.classList.add('state-1');
+                            bowDetached = true;
+                        }
+                        if (ratio >= 0.50 && !paperTorn) {
+                            giftBox.classList.add('state-2');
+                            paperTorn = true;
+                        }
+
+                        // Gradually lift lid slightly as mid phase progresses
+                        const midProgress = (ratio - 0.35) / 0.35; // 0 to 1
+                        const liftY = -10 - midProgress * 18;
+                        const tiltDeg = -4 - midProgress * 7;
+                        boxLid.style.transform = `translateY(${liftY}px) rotate(${tiltDeg}deg)`;
+                        innerGlow.style.opacity = `${0.35 + midProgress * 0.55}`;
+                        innerGlow.style.transform = `translateX(-50%) translateY(-14px) scale(${0.7 + midProgress * 0.45})`;
+
+                        const msg = pickMessage(midTeasers, tapCount);
+                        stageTitle.textContent = msg.title;
+                        stageSubtitle.textContent = msg.sub;
+                        tapCtaText.textContent = msg.btn;
+
+                        spawnConfettiBurst(centerX, centerY - 25, 26 + Math.round(midProgress * 22), 11);
+
+                    } else {
+                        // Late taps (~70% to 99%): Lid rattles & tilts wider every tap, intense golden light
+                        if (!bowDetached) {
+                            giftBox.classList.add('state-1');
+                            bowDetached = true;
+                        }
+                        if (!paperTorn) {
+                            giftBox.classList.add('state-2');
+                            paperTorn = true;
+                        }
+
+                        const lateProgress = (ratio - 0.70) / 0.30; // 0 to 1
+                        const jitterSign = (tapCount % 2 === 0) ? 1 : -1;
+                        const liftY = -28 - lateProgress * 28;
+                        const tiltDeg = (-11 - lateProgress * 14) + (jitterSign * 4);
+                        boxLid.style.transform = `translateY(${liftY}px) rotate(${tiltDeg}deg)`;
+
+                        innerGlow.style.opacity = '1';
+                        innerGlow.style.transform = `translateX(-50%) translateY(-24px) scale(${1.15 + lateProgress * 0.65})`;
+
+                        const msg = pickMessage(lateTeasers, tapCount);
+                        stageTitle.textContent = msg.title;
+                        stageSubtitle.textContent = msg.sub;
+                        tapCtaText.textContent = msg.btn;
+
+                        spawnConfettiBurst(centerX, centerY - 15, 42 + Math.round(lateProgress * 30), 14);
+                    }
+                } else {
+                    // Final tap (100%): Box walls burst open dramatically & reveal the gift!
+                    isTransitioning = true;
+                    boxLid.style.transform = '';
+                    innerGlow.style.transform = '';
+                    innerGlow.style.opacity = '';
+
+                    giftBox.classList.add('state-1', 'state-2', 'state-3');
+                    giftFloatContainer.classList.remove('animate-float');
+                    stageTitle.textContent = 'Surprise!';
+                    stageSubtitle.textContent = 'Opening your gift...';
+                    tapCtaText.textContent = 'Opening...';
+
+                    spawnConfettiBurst(centerX, centerY, 125, 19);
+
+                    setTimeout(() => {
+                        giftSection.classList.add('hidden');
+                        revealSection.classList.remove('hidden');
+
+                        // Trigger smooth fade/scale-in on next frame
+                        requestAnimationFrame(() => {
+                            revealSection.classList.add('visible');
+                        });
+
+                        // Start gentle celebratory confetti rain
+                        if (continuousConfettiInterval) clearInterval(continuousConfettiInterval);
+                        continuousConfettiInterval = setInterval(() => {
+                            spawnGentleRain(3);
+                        }, 450);
+
+                        isTransitioning = false;
+                    }, 480);
+                }
+            }
+
+            // --- Reset / Wrap Again Handler ---
+            function resetGift() {
+                if (isTransitioning) return;
+                isTransitioning = true;
+
+                if (continuousConfettiInterval) {
+                    clearInterval(continuousConfettiInterval);
+                    continuousConfettiInterval = null;
+                }
+
+                revealSection.classList.remove('visible');
+
+                setTimeout(() => {
+                    revealSection.classList.add('hidden');
+                    
+                    // Pick a fresh random target between 6 and 15 and reset box states
+                    tapCount = 0;
+                    targetTaps = getRandomTargetTaps();
+                    bowDetached = false;
+                    paperTorn = false;
+
+                    boxLid.style.transform = '';
+                    innerGlow.style.transform = '';
+                    innerGlow.style.opacity = '';
+                    giftBox.classList.remove('state-1', 'state-2', 'state-3', 'shake-box');
+                    giftFloatContainer.classList.add('animate-float');
+
+                    stageTitle.textContent = 'You Have a Gift!';
+                    stageSubtitle.textContent = 'Tap the gift to unwrap!';
+                    tapCtaText.textContent = 'Tap to Unwrap';
+
+                    giftSection.classList.remove('hidden');
+                    isTransitioning = false;
+                }, 400);
+            }
+
+            // --- Event Listeners ---
+            giftBox.addEventListener('click', handleGiftTap);
+            tapCtaBtn.addEventListener('click', handleGiftTap);
+
+            // Keyboard accessibility for Enter / Space
+            giftBox.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleGiftTap();
+                }
+            });
+
+            wrapAgainBtn.addEventListener('click', resetGift);
+
+            // Sound Mute Toggle
+            muteBtn.addEventListener('click', () => {
+                isMuted = !isMuted;
+                if (isMuted) {
+                    iconSoundOn.classList.add('hidden');
+                    iconSoundOff.classList.remove('hidden');
+                    muteLabel.textContent = 'Muted';
+                } else {
+                    iconSoundOn.classList.remove('hidden');
+                    iconSoundOff.classList.add('hidden');
+                    muteLabel.textContent = 'Sound On';
+                    initAudio();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
